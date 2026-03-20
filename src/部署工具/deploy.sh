@@ -241,7 +241,7 @@ deploy_application() {
     else
         log_warning "未在当前位置找到src目录，尝试从git克隆..."
         cd "$APP_DIR"
-        git clone https://github.com/smartlearning-edu/smart-learning-system.git . || log_error "Git克隆失败"
+        git clone https://github.com/nasyun488-hub/smart-learning-system.git . || log_error "Git克隆失败"
     fi
     
     # 创建虚拟环境
