@@ -1,0 +1,60 @@
+# Temporary files
+temp/
+logs/
+memory/
+
+# Skill directories (loaded externally)
+coze-task-best-practices/
+echart/
+excel_master/
+
+# Coverage files
+.coverage*
+
+# Test output
+test_output.txt
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large data files (if any)
+*.csv
+*.json
+*.xlsx
+*.docx
+
+# Outputs (generated reports) - consider whether to commit
+# outputs/
