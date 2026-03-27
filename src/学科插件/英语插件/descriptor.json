@@ -1,0 +1,12 @@
+{
+    "plugin_id": "english_sujiao_v1.0.0",
+    "subject_name": "英语",
+    "version": "1.0.0",
+    "entry_point": "src.学科插件.英语插件.english_plugin.EnglishPlugin",
+    "supported_grades": ["三年级", "四年级", "五年级", "六年级"],
+    "description": "苏教版英语学科插件",
+    "author": "Smart Learning Team",
+    "license": "MIT",
+    "dependencies": [],
+    "config_schema": {}
+}

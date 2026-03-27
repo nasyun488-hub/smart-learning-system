@@ -50,11 +50,10 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Large data files (if any)
-*.csv
-*.json
-*.xlsx
-*.docx
+# Large data files (if any) - exclude descriptor.json
+data/*.json
+outputs/**/*.json
+!outputs/**/*.example.json
 
-# Outputs (generated reports) - consider whether to commit
-# outputs/
+# Descriptor files should be committed
+!src/**/*.json

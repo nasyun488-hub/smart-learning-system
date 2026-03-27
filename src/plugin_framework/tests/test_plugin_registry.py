@@ -27,6 +27,7 @@ class TestPluginRegistry(PluginFrameworkTestCase):
         
         # 创建注册中心
         self.registry = PluginRegistry(
+            auto_scan=False,
             plugins_base_dir=str(self.plugins_dir),
             config_base_dir=str(self.config_dir)
         )
@@ -41,10 +42,10 @@ class TestPluginRegistry(PluginFrameworkTestCase):
         
         # 描述符文件
         descriptor = {
-            "plugin_id": "math_sujiao_v1.0.0",
+            "plugin_id": "test_math_plugin_v1.0.0",
             "subject_name": "数学",
             "version": "1.0.0",
-            "entry_point": "test_math_plugin.MathPlugin",
+            "entry_point": "test_math_plugin.TestMathPlugin",
             "supported_grades": ["三年级", "四年级"],
             "dependencies": [],
             "config_schema": {
@@ -70,7 +71,7 @@ class TestPluginRegistry(PluginFrameworkTestCase):
 from src.plugin_framework.base_plugin import SubjectPlugin
 from typing import Dict, List, Optional
 
-class MathPlugin(SubjectPlugin):
+class TestMathPlugin(SubjectPlugin):
     """数学插件实现"""
     
     def __init__(self, subject_name: str = "数学", version: str = "1.0.0"):
@@ -101,7 +102,7 @@ class MathPlugin(SubjectPlugin):
             f.write(plugin_code)
         
         self.test_plugin_descriptor = str(descriptor_file)
-        self.test_plugin_id = "math_sujiao_v1.0.0"
+        self.test_plugin_id = "test_math_plugin_v1.0.0"
     
     def test_initialization(self):
         """测试初始化"""
@@ -274,6 +275,9 @@ class MathPlugin(SubjectPlugin):
         # 扫描后应有插件
         plugins_after = self.registry.list_plugins()
         self.assertEqual(len(plugins_after), 1)
+        
+        # 清理：注销测试插件
+        self.registry.unregister_plugin(self.test_plugin_id)
     
     def test_get_available_subjects(self):
         """测试获取可用学科"""
@@ -296,9 +300,15 @@ class MathPlugin(SubjectPlugin):
     def test_context_manager(self):
         """测试上下文管理器"""
         with PluginRegistry(
+            auto_scan=False,
             plugins_base_dir=str(self.plugins_dir),
             config_base_dir=str(self.config_dir)
         ) as registry:
+            
+            # 如果插件已存在则先注销（可能由其他测试留下）
+            existing = registry.get_plugin_by_id(self.test_plugin_id)
+            if existing:
+                registry.unregister_plugin(self.test_plugin_id)
             
             plugin_id = registry.register_plugin(self.test_plugin_descriptor)
             registry.load_plugin(plugin_id)

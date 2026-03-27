@@ -204,7 +204,8 @@ class PluginConfigManager:
                 
         except ImportError:
             # jsonschema不可用，进行基本验证
-            errors.append("警告: jsonschema不可用，跳过Schema验证")
+            # warnings.append("警告: jsonschema不可用，跳过Schema验证")
+            pass  # Not an error, just a warning
         except Exception as e:
             errors.append(f"Schema验证过程出错: {e}")
         

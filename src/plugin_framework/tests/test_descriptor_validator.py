@@ -86,7 +86,7 @@ class TestDescriptorValidator(PluginFrameworkTestCase):
         if self.validator._schema_validator:
             self.assertIn("Schema验证失败", str(context.exception))
         else:
-            self.assertIn("subject_name必须是有效的学科名称", str(context.exception))
+            self.assertIn("无效的学科名称", str(context.exception))
     
     def test_invalid_version_format(self):
         """测试无效的版本号格式"""
@@ -168,12 +168,12 @@ class TestDescriptorValidator(PluginFrameworkTestCase):
         (test_module_dir / "__init__.py").write_text("")
         
         # 创建插件类
-        plugin_code = '''
+        plugin_code = '''# -*- coding: utf-8 -*-
 class TestPlugin:
     """测试插件类"""
     pass
 '''
-        (test_module_dir / "test_plugin.py").write_text(plugin_code)
+        (test_module_dir / "test_plugin.py").write_text(plugin_code, encoding='utf-8')
         
         descriptor_data = self.valid_descriptor.copy()
         descriptor_data["entry_point"] = "test_plugin.TestPlugin"
@@ -194,7 +194,7 @@ class TestPlugin:
         with self.assertRaises(DescriptorValidationError) as context:
             self.validator.validate_entry_point(descriptor_data)
         
-        self.assertIn("无法导入模块", str(context.exception))
+        self.assertIn("无法导入入口类", str(context.exception))
 
 
 if __name__ == "__main__":

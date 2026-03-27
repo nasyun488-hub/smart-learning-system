@@ -130,6 +130,10 @@ class PluginDescriptorValidator:
         # 验证年级列表
         supported_grades = descriptor_data.get("supported_grades", [])
         valid_grades = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"]
+        # 验证年级列表不能为空
+        if not supported_grades:
+            raise DescriptorValidationError("supported_grades不能为空")
+
         for grade in supported_grades:
             if grade not in valid_grades:
                 raise DescriptorValidationError(f"无效的年级: {grade}")

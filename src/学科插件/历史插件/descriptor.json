@@ -1,0 +1,12 @@
+{
+    "plugin_id": "history_sujiao_v1.0.0",
+    "subject_name": "历史",
+    "version": "1.0.0",
+    "entry_point": "src.学科插件.历史插件.history_plugin.HistoryPlugin",
+    "supported_grades": ["三年级", "四年级", "五年级", "六年级"],
+    "description": "历史学科插件",
+    "author": "Smart Learning Team",
+    "license": "MIT",
+    "dependencies": [],
+    "config_schema": {}
+}

@@ -1,0 +1,12 @@
+{
+    "plugin_id": "math_sujiao_v1.0.0",
+    "subject_name": "数学",
+    "version": "1.0.0",
+    "entry_point": "src.学科插件.数学插件.math_plugin.MathPlugin",
+    "supported_grades": ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"],
+    "description": "苏教版数学学科插件",
+    "author": "Smart Learning Team",
+    "license": "MIT",
+    "dependencies": [],
+    "config_schema": {}
+}
